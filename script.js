@@ -41,7 +41,10 @@ const cities = [
   { name: "Buea", region: "Sud-Ouest" },
   { name: "Kumba", region: "Sud-Ouest" },
   { name: "Mamfe", region: "Sud-Ouest" },
-  { name: "Tiko", region: "Sud-Ouest" }
+  { name: "Tiko", region: "Sud-Ouest" },
+  { name: "Bamendjoun", region: "Ouest" },
+  { name: "Peul", region: "Nord" },
+  { name: "Tikar", region: "Sus" },
 ];
 
 const grid = document.getElementById("cityGrid");
@@ -51,8 +54,10 @@ const resultCount = document.getElementById("resultCount");
 const emptyState = document.getElementById("emptyState");
 const resetButton = document.getElementById("resetButton");
 
-const regions = [...new Set(cities.map(city => city.region))].sort((a, b) => a.localeCompare(b, "fr"));
-regions.forEach(region => {
+const regions = [...new Set(cities.map((city) => city.region))].sort((a, b) =>
+  a.localeCompare(b, "fr"),
+);
+regions.forEach((region) => {
   const option = document.createElement("option");
   option.value = region;
   option.textContent = region;
@@ -60,16 +65,20 @@ regions.forEach(region => {
 });
 
 function normalize(value) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 function renderCities() {
   const query = normalize(searchInput.value.trim());
   const selectedRegion = regionFilter.value;
 
-  const filtered = cities.filter(city => {
+  const filtered = cities.filter((city) => {
     const matchesName = normalize(city.name).includes(query);
-    const matchesRegion = selectedRegion === "Toutes" || city.region === selectedRegion;
+    const matchesRegion =
+      selectedRegion === "Toutes" || city.region === selectedRegion;
     return matchesName && matchesRegion;
   });
 
@@ -78,7 +87,10 @@ function renderCities() {
     const card = document.createElement("article");
     card.className = "city-card";
     card.style.animationDelay = `${Math.min(index * 35, 350)}ms`;
-    card.style.setProperty("--tint", ["#e4f3e9", "#fff3d4", "#fce8e8"][index % 3]);
+    card.style.setProperty(
+      "--tint",
+      ["#e4f3e9", "#fff3d4", "#fce8e8"][index % 3],
+    );
 
     const top = document.createElement("div");
     top.className = "city-top";

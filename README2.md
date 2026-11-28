@@ -10,21 +10,25 @@ Objectif : récupérer le projet du prof sur ton ordinateur, puis l'envoyer dans
 ## Avant de commencer
 
 Il te faut :
+
 - un compte GitHub
 - Git installé
 - VS Code (ou un autre éditeur)
 
 Vérifie que Git est installé :
+
 ```bash
 git --version
 ```
 
 Configure ton identité (une seule fois sur l'ordinateur) :
+
 ```bash
 git config --global user.name "Prénom Nom"
 git config --global user.email "email-de-ton-compte-github@exemple.com"
 ```
-*Pourquoi ?* Git signe chaque commit avec ce nom et cet email. L'email doit être celui de ton compte GitHub.
+
+_Pourquoi ?_ Git signe chaque commit avec ce nom et cet email. L'email doit être celui de ton compte GitHub.
 
 ---
 
@@ -37,7 +41,7 @@ git config --global user.email "email-de-ton-compte-github@exemple.com"
 5. **Important : ne coche RIEN** (ni README, ni .gitignore, ni licence).
 6. Clique sur **Create repository**.
 
-*Pourquoi vide ?* Si GitHub crée un README, ton dépôt aura un historique différent de celui du prof et l'envoi sera refusé.
+_Pourquoi vide ?_ Si GitHub crée un README, ton dépôt aura un historique différent de celui du prof et l'envoi sera refusé.
 
 Tu obtiens l'adresse de ton dépôt : `https://github.com/PSEUDO/mur-de-la-classe.git`
 
@@ -50,9 +54,11 @@ cd Documents
 ```
 
 Vérifie que ce dossier n'est **pas déjà un projet Git** :
+
 ```bash
 git status
 ```
+
 - `fatal: not a git repository` : parfait, continue.
 - `On branch ...` : tu es déjà dans un projet Git. Choisis un autre dossier, sinon tu auras l'erreur "embedded git repository".
 
@@ -65,14 +71,17 @@ git clone https://github.com/AYMERIC96/mur-de-la-classe.git
 cd mur-de-la-classe
 ```
 
-*Explication :*
+_Explication :_
+
 - `git clone` télécharge tout le projet et son historique.
 - `cd mur-de-la-classe` te place dans le dossier du projet. **Toutes les commandes suivantes se tapent ici.**
 
 Vérifie :
+
 ```bash
 git remote -v
 ```
+
 Tu vois `origin` qui pointe vers le dépôt du prof (`AYMERIC96`).
 
 ---
@@ -83,12 +92,14 @@ Tu vois `origin` qui pointe vers le dépôt du prof (`AYMERIC96`).
 git remote rename origin upstream
 ```
 
-*Explication :* un "remote" est une adresse GitHub enregistrée dans ton projet. Pour l'instant, `origin` pointe vers le dépôt du prof. On le renomme `upstream` (= "la source") pour libérer le nom `origin`, qu'on réserve à **ton** dépôt.
+_Explication :_ un "remote" est une adresse GitHub enregistrée dans ton projet. Pour l'instant, `origin` pointe vers le dépôt du prof. On le renomme `upstream` (= "la source") pour libérer le nom `origin`, qu'on réserve à **ton** dépôt.
 
 Vérifie :
+
 ```bash
 git remote -v
 ```
+
 Tu vois maintenant `upstream` vers `AYMERIC96`.
 
 ---
@@ -100,11 +111,11 @@ git remote add origin https://github.com/PSEUDO/mur-de-la-classe.git
 git remote -v
 ```
 
-*Explication :* tu as maintenant deux adresses :
+_Explication :_ tu as maintenant deux adresses :
 
-| Nom | Pointe vers | Rôle |
-|---|---|---|
-| `origin` | **ton** dépôt | là où tu envoies ton travail |
+| Nom        | Pointe vers      | Rôle                              |
+| ---------- | ---------------- | --------------------------------- |
+| `origin`   | **ton** dépôt    | là où tu envoies ton travail      |
 | `upstream` | le dépôt du prof | là où tu récupères les nouveautés |
 
 Vérifie que ton pseudo apparaît bien dans l'URL de `origin`.
@@ -116,9 +127,11 @@ Vérifie que ton pseudo apparaît bien dans l'URL de `origin`.
 ```bash
 git branch
 ```
+
 La branche avec l'étoile `*` est ta branche actuelle (en général `main`).
 
 Si elle s'appelle autrement (ex. `master`), renomme-la :
+
 ```bash
 git branch -M main
 ```
@@ -131,7 +144,8 @@ git branch -M main
 git push -u origin main
 ```
 
-*Explication :*
+_Explication :_
+
 - `git push` envoie ton projet vers GitHub.
 - `origin` = ton dépôt.
 - `main` = la branche envoyée.
@@ -158,7 +172,8 @@ git pull upstream main
 git push origin main
 ```
 
-*Explication :*
+_Explication :_
+
 - `git pull upstream main` récupère les nouveautés du prof.
 - `git push origin main` les envoie dans ton dépôt.
 
@@ -166,32 +181,34 @@ git push origin main
 
 ## Aide-mémoire
 
-| Je veux... | Commande |
-|---|---|
-| Cloner le projet du prof | `git clone https://github.com/AYMERIC96/mur-de-la-classe.git` |
-| Voir mes adresses | `git remote -v` |
-| Renommer origin en upstream | `git remote rename origin upstream` |
-| Ajouter mon dépôt | `git remote add origin https://github.com/PSEUDO/mur-de-la-classe.git` |
-| Renommer ma branche en main | `git branch -M main` |
-| Envoyer sur mon GitHub | `git push -u origin main` |
-| Récupérer les nouveautés du prof | `git pull upstream main` |
+| Je veux...                       | Commande                                                               |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| Cloner le projet du prof         | `git clone https://github.com/AYMERIC96/mur-de-la-classe.git`          |
+| Voir mes adresses                | `git remote -v`                                                        |
+| Renommer origin en upstream      | `git remote rename origin upstream`                                    |
+| Ajouter mon dépôt                | `git remote add origin https://github.com/PSEUDO/mur-de-la-classe.git` |
+| Renommer ma branche en main      | `git branch -M main`                                                   |
+| Envoyer sur mon GitHub           | `git push -u origin main`                                              |
+| Récupérer les nouveautés du prof | `git pull upstream main`                                               |
 
 ---
 
 ## Erreurs fréquentes
 
-| Message | Cause | Solution |
-|---|---|---|
-| `remote origin already exists` | Étape 4 oubliée | Faire `git remote rename origin upstream`, puis `git remote add origin ...` |
-| `Repository not found` | Pseudo mal écrit ou dépôt non créé | Vérifier l'URL avec `git remote -v` |
-| `rejected ... fetch first` | Ton dépôt n'était pas vide (README coché) | Supprimer le dépôt sur GitHub, le recréer vide, refaire l'étape 7 |
-| `src refspec main does not match any` | Ta branche ne s'appelle pas `main` | `git branch -M main` puis refaire le push |
-| `Permission denied` / `403` | Tu pousses vers le dépôt du prof | Vérifier que `origin` contient **ton** pseudo |
-| `Author identity unknown` | Identité Git non configurée | Refaire les `git config --global` du début |
-| `embedded git repository` | Clone dans un dossier déjà géré par Git | Cloner dans un autre dossier |
+| Message                               | Cause                                     | Solution                                                                    |
+| ------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------- |
+| `remote origin already exists`        | Étape 4 oubliée                           | Faire `git remote rename origin upstream`, puis `git remote add origin ...` |
+| `Repository not found`                | Pseudo mal écrit ou dépôt non créé        | Vérifier l'URL avec `git remote -v`                                         |
+| `rejected ... fetch first`            | Ton dépôt n'était pas vide (README coché) | Supprimer le dépôt sur GitHub, le recréer vide, refaire l'étape 7           |
+| `src refspec main does not match any` | Ta branche ne s'appelle pas `main`        | `git branch -M main` puis refaire le push                                   |
+| `Permission denied` / `403`           | Tu pousses vers le dépôt du prof          | Vérifier que `origin` contient **ton** pseudo                               |
+| `Author identity unknown`             | Identité Git non configurée               | Refaire les `git config --global` du début                                  |
+| `embedded git repository`             | Clone dans un dossier déjà géré par Git   | Cloner dans un autre dossier                                                |
 
 ---
 
 ## Bon à savoir
 
 Ce dépôt est une **copie indépendante**, pas un fork. Tu peux y travailler librement, mais tu ne pourras pas ouvrir de Pull Request vers le dépôt du prof depuis cette copie. Pour proposer une modification au prof, il faudra passer par un **Fork** (étape suivante du cours).
+
+Fait par FONGAN HAUREL 23G00559
